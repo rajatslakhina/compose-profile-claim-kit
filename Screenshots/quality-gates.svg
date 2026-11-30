@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="331" viewBox="0 0 900 331">
-<rect width="900" height="331" fill="#ffffff"/>
-<rect x="10" y="10" width="880" height="311" rx="10" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="348" viewBox="0 0 900 348">
+<rect width="900" height="348" fill="#ffffff"/>
+<rect x="10" y="10" width="880" height="328" rx="10" fill="#0d1117"/>
 <text x="30" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#e6edf3">Quality&#160;gates&#160;&#8212;&#160;measured</text>
 <text x="30" y="62" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swift&#160;build&#160;--build-tests</text>
 <text x="30" y="79" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Build&#160;complete:&#160;0&#160;errors,&#160;0&#160;warnings</text>
@@ -17,4 +17,5 @@
 <text x="30" y="266" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">corpus:&#160;16&#160;wrong&#160;each&#160;get&#160;their&#160;note;&#160;40&#160;correct&#160;+&#160;10&#160;other-domain&#160;get&#160;none</text>
 <text x="30" y="283" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">blind&#160;set&#160;1:&#160;0&#160;of&#160;40&#160;correct&#160;flagged&#160;(1&#160;before&#160;the&#160;.env&#160;fix);&#160;7&#160;of&#160;10&#160;wrong&#160;caught</text>
 <text x="30" y="300" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">blind&#160;set&#160;2,&#160;before&#160;changes:&#160;0&#160;of&#160;30&#160;correct&#160;flagged;&#160;3&#160;of&#160;10&#160;wrong&#160;caught&#160;(5&#160;after)</text>
+<text x="30" y="317" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Linux&#160;(swift:6.0):&#160;0&#160;diagnostics,&#160;50&#160;tests&#160;pass,&#160;demo&#160;output&#160;identical</text>
 </svg>

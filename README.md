@@ -163,6 +163,11 @@ question's file, and runs a three-turn ledger (37 lines, identical on every run)
   any change it could prompt: **0 of 30 correct answers flagged**, 3 of 10 wrong caught (5 of 10 after two recall fixes,
   with 0 of 30 still). Both sets are test suites.
 
+- **Linux** (`swift:6.0` image): 0 diagnostics, 50 tests pass, demo output byte-identical to macOS.
+
+Versions: `1.0.1` renames a test helper that Swift 6.0 read as a circular reference (`1.0.0`'s test target did not
+compile on Linux); the library and the demo are identical in both tags.
+
 Recall is the weak side: a wrong answer that names no command or service in code, or puts the claim in the sentence
 after the command ("`docker compose --profile dev,debug up`. That enables both profiles."), gets no note.
 

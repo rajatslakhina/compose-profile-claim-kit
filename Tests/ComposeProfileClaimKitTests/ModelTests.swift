@@ -3,7 +3,7 @@ import Testing
 
 @Suite("Reading a compose file's profiles")
 struct ModelTests {
-    func project(_ text: String, variables: Variables = Variables()) -> ProfileProject? {
+    func read(_ text: String, variables: Variables = Variables()) -> ProfileProject? {
         if case let .project(project) = ProfileProject.read(text, variables: variables) { return project }
         return nil
     }
@@ -31,7 +31,7 @@ struct ModelTests {
           api:
             extends: web
         """
-        let project = try #require(project(file, variables: Variables(dotEnv: ["EXTRA": "full"])))
+        let project = try #require(read(file, variables: Variables(dotEnv: ["EXTRA": "full"])))
         let web = try #require(project.service("web"))
         #expect(web.dependencies.map(\.service) == ["db", "cache", "cache", "db", "cache"])
         #expect(web.dependencies.map(\.kind) == [.dependsOn, .dependsOn, .links, .volumesFrom, .volumesFrom])
@@ -49,26 +49,26 @@ struct ModelTests {
     @Test func blockLists() throws {
         let file = "services:\n  web:\n    image: x\n    depends_on:\n      - api\n      - db\n  api:\n    image: x\n"
             + "  db:\n    image: x\n    profiles:\n      - dev"
-        let parsed = try #require(project(file))
+        let parsed = try #require(read(file))
         #expect(parsed.service("web")?.dependencies.map(\.line) == [5, 6])
         #expect(parsed.problems.map(\.line) == [6])
         let reader = ProjectReader(variables: Variables(), lines: ["a"])
         #expect(reader.itemLine("zzz", after: 0) == 0)
-        let scalar = try #require(project("services:\n  web:\n    image: x\n    links: db"))
+        let scalar = try #require(read("services:\n  web:\n    image: x\n    links: db"))
         #expect(scalar.service("web")?.dependencies.isEmpty == true)
     }
 
     @Test func unknownProfileNames() throws {
-        let project = try #require(project("services:\n  a:\n    profiles: [\"${UNSET}\"]\n  b:\n    profiles: [\"\"]"))
+        let project = try #require(read("services:\n  a:\n    profiles: [\"${UNSET}\"]\n  b:\n    profiles: [\"\"]"))
         #expect(project.services.allSatisfy { $0.isUnknown })
     }
 
     @Test func schemaErrors() throws {
-        let scalar = try #require(project("services:\n  web:\n    image: x\n    profiles: dev"))
+        let scalar = try #require(read("services:\n  web:\n    image: x\n    profiles: dev"))
         #expect(scalar.schemaError == "services.web.profiles must be a list")
         #expect(scalar.problems.map(\.problem) == [.profilesNotList])
         #expect(scalar.problems.first?.line == 4)
-        let network = try #require(project("services:\n  web:\n    image: x\nnetworks:\n  n1:\n    profiles: [dev]"))
+        let network = try #require(read("services:\n  web:\n    image: x\nnetworks:\n  n1:\n    profiles: [dev]"))
         #expect(network.schemaError == "networks.n1 Additional property profiles is not allowed")
         #expect(network.problems.map(\.problem) == [.profilesOutsideServices])
         #expect(network.problems.first?.line == 6)
@@ -90,14 +90,14 @@ struct ModelTests {
             profiles: [dev]
             depends_on: [db]
         """
-        let plain = try #require(project(file))
+        let plain = try #require(read(file))
         #expect(plain.problems.map(\.problem) == [.profiledDependency, .crossProfileDependency,
                                                   .crossProfileDependency])
         #expect(plain.problems.map(\.detail) == ["web -> db (dev)", "a -> b (y)", "a -> db (dev)"])
         #expect(plain.problems.map(\.line) == [3, 8, 8])
-        let enabled = try #require(project(file, variables: Variables(dotEnv: ["COMPOSE_PROFILES": "dev"])))
+        let enabled = try #require(read(file, variables: Variables(dotEnv: ["COMPOSE_PROFILES": "dev"])))
         #expect(!enabled.problems.contains { $0.problem == .profiledDependency })
-        let all = try #require(project(file, variables: Variables(shell: ["COMPOSE_PROFILES": "*"])))
+        let all = try #require(read(file, variables: Variables(shell: ["COMPOSE_PROFILES": "*"])))
         #expect(!all.problems.contains { $0.problem == .profiledDependency })
     }
 
