@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="331" viewBox="0 0 900 331">
+<rect width="900" height="331" fill="#ffffff"/>
+<rect x="10" y="10" width="880" height="311" rx="10" fill="#0d1117"/>
+<text x="30" y="36" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" fill="#e6edf3">Quality&#160;gates&#160;&#8212;&#160;measured</text>
+<text x="30" y="62" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swift&#160;build&#160;--build-tests</text>
+<text x="30" y="79" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Build&#160;complete:&#160;0&#160;errors,&#160;0&#160;warnings</text>
+<text x="30" y="96" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swift&#160;test&#160;--enable-code-coverage&#160;--no-parallel</text>
+<text x="30" y="113" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Test&#160;run&#160;with&#160;50&#160;tests&#160;in&#160;12&#160;suites&#160;passed</text>
+<text x="30" y="130" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;xcrun&#160;llvm-cov&#160;report&#160;...&#160;(Scripts/coverage.sh)</text>
+<text x="30" y="147" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">TOTAL&#160;lines&#160;100.00%&#160;(2106/2106),&#160;functions&#160;100.00%&#160;(463/463),&#160;regions&#160;98.89%</text>
+<text x="30" y="164" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">all&#160;23&#160;library&#160;files&#160;at&#160;100.00%&#160;lines</text>
+<text x="30" y="181" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">$&#160;swiftlint&#160;lint&#160;--strict&#160;&#160;&#160;(SwiftLint&#160;0.63.2)</text>
+<text x="30" y="198" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">Done&#160;linting:&#160;0&#160;violations</text>
+<text x="30" y="215" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">Parity&#160;(Scripts/parity.py,&#160;Docker&#160;Compose&#160;2.32.4,&#160;real&#160;containers)</text>
+<text x="30" y="232" font-family="Menlo, Consolas, monospace" font-size="11" fill="#7ee787">70&#160;of&#160;70&#160;runs&#160;on&#160;13&#160;files&#160;match:&#160;52&#160;started&#160;sets,&#160;18&#160;refusals</text>
+<text x="30" y="249" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">Probes</text>
+<text x="30" y="266" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">corpus:&#160;16&#160;wrong&#160;each&#160;get&#160;their&#160;note;&#160;40&#160;correct&#160;+&#160;10&#160;other-domain&#160;get&#160;none</text>
+<text x="30" y="283" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">blind&#160;set&#160;1:&#160;0&#160;of&#160;40&#160;correct&#160;flagged&#160;(1&#160;before&#160;the&#160;.env&#160;fix);&#160;7&#160;of&#160;10&#160;wrong&#160;caught</text>
+<text x="30" y="300" font-family="Menlo, Consolas, monospace" font-size="11" fill="#e6edf3">blind&#160;set&#160;2,&#160;before&#160;changes:&#160;0&#160;of&#160;30&#160;correct&#160;flagged;&#160;3&#160;of&#160;10&#160;wrong&#160;caught&#160;(5&#160;after)</text>
+</svg>
