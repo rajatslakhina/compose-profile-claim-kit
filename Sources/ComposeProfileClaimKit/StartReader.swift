@@ -11,7 +11,8 @@ enum StartReader {
     /// Words just before the verb that mean it does not happen: "refuses to start".
     static let blockers = ["refuses to", "refuse to", "fails to", "fail to", "unable to", "too late to"]
     /// Where the services a verb takes end: "starts `web` and leaves `adminer` off".
-    static let objectStops = ["leaves", "leave", "keeps", "keep", "stays", "stay", "remains", "remain", "while",
+    static let objectStops = ["still", "then", "leaves", "leave", "keeps", "keep", "stays", "stay", "remains", "remain",
+                              "while",
                               "whereas", "unless", ":", "if", "when", "because", "since", "so", "but", "except",
                               "not", "without", "which", "until", "after", "before", "once", "with", "by", "using",
                               "via", "on", "under", "is", "are", "won't", "doesn't", "don't", "isn't", "aren't"]
@@ -22,6 +23,12 @@ enum StartReader {
     static let refusalPhrases = ["fails", "fail", "failed", "errors out", "errors", "is refused", "refuses",
                                  "gives an error", "throws an error", "returns an error", "exits with an error",
                                  "stops with an error", "breaks"]
+    /// A failure at run time (a job's exit code, a dependency that never gets healthy): the file and the command
+    /// do not decide it, so "`docker compose up` fails" there says nothing about whether compose refuses the command.
+    static let runtimeWords = ["non-zero", "nonzero", "exit code", "exits with", "exit 1", "didn't complete",
+                               "did not complete", "unhealthy", "healthcheck", "health check", "healthy",
+                               "dependency failed", "failing dependency", "service_healthy",
+                               "service_completed_successfully", "crashes", "crashed"]
     static let worksPhrases = ["is enough", "is all you need", "works", "work", "succeeds", "runs fine", "works fine",
                                "starts fine", "runs cleanly",
                                "goes through"]
@@ -181,7 +188,8 @@ enum StartReader {
               let (verb, phrase) = scan.match(refusalPhrases + worksPhrases, from: commandPosition),
               !scan.hypothetical(before: verb), let turned = scan.turned(at: verb, words: phrase),
               !scan.codes.contains(where: { $0.range.lowerBound > commandPosition && $0.range.lowerBound < verb }),
-              scan.match(["if", "when"], from: verb) == nil, profileCondition(scan, after: verb) else { return nil }
+              scan.match(["if", "when"], from: verb) == nil, profileCondition(scan, after: verb),
+              !Words.containsAny(scan.plain, runtimeWords) else { return nil }
         let outcome = Activation.outcome(command, project: project, variables: scene.variables)
         guard outcome != .unknown else { return nil }
         let failing = refusalPhrases.contains(phrase)

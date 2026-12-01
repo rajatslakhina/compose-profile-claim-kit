@@ -152,8 +152,8 @@ question's file, and runs a three-turn ledger (37 lines, identical on every run)
 
 ![Quality gates](Screenshots/quality-gates.svg)
 
-- `swift build`: 0 errors, 0 warnings. `swift test --enable-code-coverage --no-parallel`: **50 tests in 12 suites**.
-- `llvm-cov`: **100.00% of lines (2106) and functions (463)** on all 23 library files; regions 98.89%. Measure with
+- `swift build`: 0 errors, 0 warnings. `swift test --enable-code-coverage --no-parallel`: **52 tests in 13 suites**.
+- `llvm-cov`: **100.00% of lines (2107) and functions (463)** on all 23 library files; regions 98.89%. Measure with
   `--no-parallel` (`Scripts/coverage.sh`): parallel Swift Testing can drop profile counts.
 - `swiftlint lint --strict` (SwiftLint 0.63.2): 0 violations.
 - **Parity:** 70 of 70 `docker compose` runs on 13 files match the model, the started set or compose's refusal.
@@ -163,10 +163,15 @@ question's file, and runs a three-turn ledger (37 lines, identical on every run)
   any change it could prompt: **0 of 30 correct answers flagged**, 3 of 10 wrong caught (5 of 10 after two recall fixes,
   with 0 of 30 still). Both sets are test suites.
 
-- **Linux** (`swift:6.0` image): 0 diagnostics, 50 tests pass, demo output byte-identical to macOS.
+- **Linux** (`swift:6.0` image): 0 diagnostics, 52 tests pass, demo output byte-identical to macOS.
 
-Versions: `1.0.1` renames a test helper that Swift 6.0 read as a circular reference (`1.0.0`'s test target did not
-compile on Linux); the library and the demo are identical in both tags.
+Versions: `1.0.2` stops reading a run-time failure as a refusal ("If `seed` exits non-zero, `docker compose up`
+fails" and "an unhealthy `db` makes `docker compose up` fail" are about a job's exit code or a healthcheck, which the
+file does not decide) and ends a verb's services at "still" ("skips `mailhog` and still starts `api`"); 5 of the 110
+correct answers in [ComposeDependsOnClaimKit](https://github.com/rajatslakhina/compose-depends-on-claim-kit)'s blind
+sets were flagged by 1.0.1, none by 1.0.2, and the demo output is unchanged. `1.0.1` renames a test helper that
+Swift 6.0 read as a circular reference (`1.0.0`'s test target did not
+compile on Linux); the library and the demo are identical in 1.0.0 and 1.0.1.
 
 Recall is the weak side: a wrong answer that names no command or service in code, or puts the claim in the sentence
 after the command ("`docker compose --profile dev,debug up`. That enables both profiles."), gets no note.
